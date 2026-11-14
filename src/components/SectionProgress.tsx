@@ -5,6 +5,7 @@ const SECTIONS = [
   { id: 'about', label: 'ABOUT' },
   { id: 'building', label: 'BUILDING' },
   { id: 'work', label: 'WORK' },
+  { id: 'projects', label: 'PROJECTS' },
   { id: 'learning', label: 'LEARNING' },
   { id: 'algorithms', label: 'DSA' },
   { id: 'skills', label: 'SKILLS' },

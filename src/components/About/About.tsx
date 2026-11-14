@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useIsTouchDevice } from '../../hooks/useMediaQuery';
+import { projects } from '../../data/projects';
+import FeaturedProject from '../FeaturedProject';
 
 const concepts = [
   { id: 'fs', label: 'FULL-STACK DEVELOPMENT', desc: 'Building end-to-end applications — from UI to database.' },
@@ -84,8 +86,9 @@ const About = () => {
           </div>
         </div>
 
-        {/* Right Side: Education & Foundation — proximity gradient card */}
-        <div ref={cardRef} className="lg:col-span-5 bg-[#0a0a0a] border border-[#27272a] p-6 md:p-8 relative overflow-hidden group">
+        {/* Right Side: Education, Foundation & featured build */}
+        <div className="lg:col-span-5 flex flex-col gap-6 md:gap-8">
+        <div ref={cardRef} className="bg-[#0a0a0a] border border-[#27272a] p-6 md:p-8 relative overflow-hidden group">
           <div ref={cardGlowRef} className="proximity-glow" />
           <div className="absolute top-0 right-0 w-32 h-32 bg-accent opacity-[0.03] blur-[80px] rounded-full group-hover:opacity-[0.12] transition-opacity duration-700"></div>
           
@@ -126,6 +129,10 @@ const About = () => {
               SELECTED — BATCH 17
             </div>
           </div>
+        </div>
+
+        <FeaturedProject project={projects[0]} />
+
         </div>
 
         <div 

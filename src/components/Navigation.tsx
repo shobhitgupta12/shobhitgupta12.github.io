@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
 import { profile } from '../data/profile';
 
-const NAV_LINKS = ['WORK', 'ABOUT', 'EXPLORE', 'LAB'];
+const NAV_LINKS = ['WORK', 'PROJECTS', 'ABOUT', 'EXPLORE', 'LAB'];
+
+// Compact labels so five links still fit inside the mobile pill at 320px.
+const SHORT_LABELS: Record<string, string> = { PROJECTS: 'PROJ', EXPLORE: 'EXP' };
 
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -53,16 +56,18 @@ const Navigation = () => {
           sm:gap-6 sm:text-tiny
           md:absolute md:top-1/2 md:-translate-y-1/2 md:z-auto
           md:gap-6 lg:gap-8 md:px-0 md:py-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:shadow-none md:max-w-none
-          ${scrolled ? 'md:scale-90 md:right-[12rem]' : 'md:left-[53%] md:-translate-x-1/2'}
+          ${scrolled ? 'md:scale-90 md:left-[55%]' : 'md:left-[53%] md:-translate-x-1/2'}
         `}
       >
         {NAV_LINKS.map(item => (
           <a
             key={item}
             href={`#${item.toLowerCase()}`}
+            aria-label={item.charAt(0) + item.slice(1).toLowerCase()}
             className="py-1 text-white/80 hover:text-accent transition-colors"
           >
-            [{item}]
+            <span aria-hidden="true" className="hidden min-[370px]:inline">[{item}]</span>
+            <span aria-hidden="true" className="min-[370px]:hidden">[{SHORT_LABELS[item] ?? item}]</span>
           </a>
         ))}
         <a

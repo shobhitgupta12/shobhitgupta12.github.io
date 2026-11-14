@@ -8,6 +8,7 @@ import About from './components/About/About';
 import CurrentlyBuilding from './components/CurrentlyBuilding/CurrentlyBuilding';
 import ExploreWorld from './components/Explore/Explore';
 import SelectedWork from './components/Work/SelectedWork';
+import ProjectShowcase from './components/Projects/ProjectShowcase';
 import SideQuests from './components/SideQuests';
 import LeetCode from './components/Algorithms/LeetCode';
 import LearningLog from './components/Learning/LearningLog';
@@ -164,6 +165,11 @@ function App() {
         {/* 06 — SELECTED WORK */}
         <div style={{ ...SLIDE_STYLE, zIndex: 7 }}>
           <SelectedWork />
+        </div>
+
+        {/* 06b — PROJECT INTERFACES */}
+        <div style={{ ...SLIDE_STYLE, zIndex: 7 }}>
+          <ProjectShowcase />
         </div>
 
         {/* 07 — SIDE QUESTS */}
