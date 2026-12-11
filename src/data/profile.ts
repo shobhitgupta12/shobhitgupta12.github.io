@@ -1,6 +1,6 @@
 export const profile = {
   name: "Shobhit Gupta",
-  role: "Full-Stack Developer / Data Science / AI",
+  role: "Software and Data Engineer at Provend",
   tagline: "Building real-world systems — one commit at a time.",
   subTagline: "Full-stack development, data science, and AI — with a civil engineer's eye for structure and an analyst's mind for markets.",
   location: "Chandigarh / India",

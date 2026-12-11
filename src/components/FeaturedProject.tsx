@@ -34,7 +34,7 @@ const FeaturedProject = ({ project, className = '' }: FeaturedProjectProps) => {
         <p className="font-serif text-[13px] italic text-muted mt-1 leading-snug">{project.subtitle}</p>
 
         {/* Mini interface preview */}
-        <div className="mt-4 aspect-[16/10] overflow-hidden rounded-md border border-[#27272a]">
+        <div className="mt-4 aspect-[2/1] overflow-hidden rounded-md border border-[#27272a]">
           <ProjectPreview project={project} />
         </div>
 
@@ -59,14 +59,16 @@ const FeaturedProject = ({ project, className = '' }: FeaturedProjectProps) => {
               [LIVE] <ExternalLink size={10} />
             </a>
           )}
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-muted hover:text-white transition-colors"
-          >
-            [CODE] <ExternalLink size={10} />
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-muted hover:text-white transition-colors"
+            >
+              [CODE] <ExternalLink size={10} />
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -80,11 +80,13 @@ const WorkRow = ({ project, idx }: { project: (typeof projects)[0]; idx: number 
       </div>
 
       <div className="md:col-span-2 flex flex-col items-start md:items-end gap-2 relative z-10">
-        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub Repository for ${project.title}`}
-           className="font-code text-tiny hover:text-white transition-colors flex items-center gap-2"
-           style={{ color: 'var(--text-dim)' }}>
-          [OPEN REPO ↗]
-        </a>
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub Repository for ${project.title}`}
+             className="font-code text-tiny hover:text-white transition-colors flex items-center gap-2"
+             style={{ color: 'var(--text-dim)' }}>
+            [OPEN REPO ↗]
+          </a>
+        )}
         {project.externalDocUrl && (
           <a href={project.externalDocUrl} target="_blank" rel="noopener noreferrer" aria-label={`Zenodo Preprint for ${project.title}`}
              className="font-code text-tiny hover:text-white transition-colors flex items-center gap-2"
@@ -110,7 +112,8 @@ const WorkRow = ({ project, idx }: { project: (typeof projects)[0]; idx: number 
 };
 
 const SelectedWork = () => {
-  const featured = projects.filter(p => p.type === 'featured');
+  // The portfolio itself gets a card in the #projects grid but is not "client work".
+  const featured = projects.filter(p => p.type === 'featured' && p.id !== 'portfolio');
 
   return (
     <section id="work" className="section container border-t">

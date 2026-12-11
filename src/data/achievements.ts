@@ -1,7 +1,7 @@
 export const achievements = [
   // Internships & Professional
   "Full Stack Intern — Ervon Technology (Jun–Nov 2025, 6 months)",
-  "Data Science Intern — Sabudh Foundation × STPI, Batch 17 (Jul 2026 – Present)",
+  "Software and Data Engineer — Provend (Present)",
   "Marketing Intern — Mindenious (25% Instagram engagement growth)",
 
   // Certifications

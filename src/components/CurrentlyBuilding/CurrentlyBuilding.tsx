@@ -7,10 +7,10 @@ gsap.registerPlugin(ScrollTrigger);
 const currentWork = [
   {
     id: '01',
-    title: 'DATA SCIENCE INTERNSHIP',
-    desc: 'Sabudh Foundation × STPI — Batch 17',
-    detail: 'Structured learning in Python, DSA, Data Analysis, Machine Learning, Deep Learning, NLP and Generative AI. Hands-on technical practice with real data and problem-solving.',
-    tech: ['Python', 'DSA', 'Data Analysis', 'Machine Learning', 'NLP', 'Generative AI'],
+    title: 'SOFTWARE & DATA ENGINEERING',
+    desc: 'Provend — Software and Data Engineer',
+    detail: 'Building software and data-driven systems in production. Working across application development, data pipelines, APIs and analytics.',
+    tech: ['Software Engineering', 'Data Engineering', 'APIs', 'Production Systems'],
     status: 'ACTIVE',
     statusColor: 'var(--online-color)',
     gradientFrom: 'rgba(52, 211, 153, 0.14)',

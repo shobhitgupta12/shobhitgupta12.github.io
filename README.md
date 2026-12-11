@@ -64,7 +64,7 @@ Administrative dashboard developed during 6-month internship at Ervon Technology
 
 ## 💼 Experience & Leadership
 
-- **Data Science Intern** — Sabudh Foundation × STPI (July 2026 – Present)
+- **Software and Data Engineer** — Provend (Present)
 - **Full Stack Intern** — Ervon Technology (June 2025 – November 2025 · 6 months)
 - **Marketing Intern** — Mindenious (June 2025 – July 2025 · 2 months)
 - **Executive Body Member** — PEC ACM CSS (August 2026 – Present)

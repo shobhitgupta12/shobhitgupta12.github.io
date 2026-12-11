@@ -7,7 +7,7 @@ export type Project = {
   technologies: string[];
   capabilities?: string[];
   repository: string;
-  githubUrl: string;
+  githubUrl?: string;
   description: string;
   architecture?: string[];
   liveUrl?: string;
@@ -53,16 +53,39 @@ export const projects: Project[] = [
     architecture: ["React Frontend", "Career Data APIs", "Student Dashboard", "Guidance Engine"]
   },
   {
+    id: "meridian",
+    title: "Meridian",
+    subtitle: "Trading Terminal & Risk Workspace",
+    type: "featured",
+    maturity: "IN PROGRESS",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    repository: "Meridian Trading Workspace",
+    liveUrl: "https://meridian-trading-app.vercel.app/",
+    description: "A trading-terminal style workspace with live market tiles, candlestick charts, a breakout setup scanner and a built-in risk planner."
+  },
+  {
     id: "arabian-nights",
-    title: "Arabian Nights Quiz Challenge",
-    subtitle: "PECathon — Interactive Quiz Web App",
+    title: "MystiQ",
+    subtitle: "Arabian Nights Quiz Challenge — PECathon",
     type: "experiment",
     maturity: "EXPERIMENT",
     technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
     repository: "shobhitgupta12 / ArabianNightsQuizChallenge",
     githubUrl: "https://github.com/shobhitgupta12/ArabianNightsQuizChallenge",
     liveUrl: "https://pecathonfinal1one1.vercel.app/",
-    description: "An Arabian Nights-themed quiz challenge web app built for PECathon. A creative frontend experiment with an immersive quiz experience and themed design."
+    description: "An Arabian Nights-themed quiz challenge built for PECathon — immersive visuals, timed questions, multiplayer rounds and a live leaderboard."
+  },
+  {
+    id: "portfolio",
+    title: "shobhit.me",
+    subtitle: "Personal Portfolio — Terminal Interface",
+    type: "featured",
+    maturity: "SHIPPED",
+    technologies: ["React", "TypeScript", "Three.js", "GSAP", "Tailwind CSS"],
+    repository: "shobhitgupta12 / shobhitgupta12.github.io",
+    githubUrl: "https://github.com/shobhitgupta12/shobhitgupta12.github.io",
+    liveUrl: "https://shobhit.me",
+    description: "The site you are on — a terminal-inspired personal portfolio with a particle hero, project interfaces and a few hidden easter eggs."
   }
 ];
 

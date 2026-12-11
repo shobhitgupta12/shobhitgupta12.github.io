@@ -16,6 +16,9 @@ const ProjectCard = ({ project }: { project: Project }) => (
       <p className="mt-1.5 font-sans text-[13px] leading-relaxed text-muted">
         {project.subtitle}
       </p>
+      <p className="mt-2 font-serif text-[12.5px] italic leading-relaxed text-dim line-clamp-2">
+        {project.description}
+      </p>
     </div>
 
     {/* Screenshot-style app preview */}
@@ -25,7 +28,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Open ${project.title}`}
-        className="block aspect-[16/10] overflow-hidden rounded-lg border border-[#27272a] transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+        className="block aspect-[2/1] overflow-hidden rounded-lg border border-[#27272a] transition-transform duration-500 ease-out group-hover:scale-[1.015]"
       >
         <ProjectPreview project={project} />
       </a>
@@ -52,15 +55,17 @@ const ProjectCard = ({ project }: { project: Project }) => (
             [LIVE] <ExternalLink size={10} />
           </a>
         )}
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Source code for ${project.title}`}
-          className="inline-flex items-center gap-1 py-1 text-muted transition-colors hover:text-white"
-        >
-          [CODE] <ExternalLink size={10} />
-        </a>
+        {project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Source code for ${project.title}`}
+            className="inline-flex items-center gap-1 py-1 text-muted transition-colors hover:text-white"
+          >
+            [CODE] <ExternalLink size={10} />
+          </a>
+        )}
       </div>
     </div>
   </article>

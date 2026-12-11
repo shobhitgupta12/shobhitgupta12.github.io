@@ -35,10 +35,10 @@ const About = () => {
 
   return (
     <section id="about" className="section container border-t">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-start">
         
         {/* Left Side: System Narrative */}
-        <div className="lg:col-span-7 flex flex-col justify-center">
+        <div className="md:col-span-7 flex flex-col justify-center">
           <h2 className="font-mono text-tiny text-muted mb-8 md:mb-12">SYSTEMS & PHILOSOPHY</h2>
           
           <p className="font-serif text-heading italic mb-10 md:mb-16" style={{ color: 'var(--text-muted)' }}>
@@ -87,7 +87,30 @@ const About = () => {
         </div>
 
         {/* Right Side: Education, Foundation & featured build */}
-        <div className="lg:col-span-5 flex flex-col gap-6 md:gap-8">
+        <div className="md:col-span-5 flex flex-col gap-6 md:gap-8">
+        <div className="bg-[#0a0a0a] border border-[#27272a] p-6 md:p-8 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-accent opacity-[0.03] blur-[80px] rounded-full group-hover:opacity-[0.12] transition-opacity duration-700"></div>
+
+          <h2 className="font-mono text-tiny text-muted mb-6 border-b border-[#27272a] pb-4">CURRENT ROLE</h2>
+
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h3 className="font-sans text-small text-white mb-1">Software and Data Engineer</h3>
+              <div className="font-code text-tiny" style={{ color: 'var(--tag-color)' }}>Provend</div>
+              <div className="font-code text-tiny mt-1" style={{ color: 'var(--text-dim)' }}>Present</div>
+            </div>
+            <div className="inline-block shrink-0 border px-2 py-1 font-code text-[10px]" style={{ borderColor: 'var(--online-color)', color: 'var(--online-color)' }}>
+              CURRENT
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2 font-code text-[10px]" style={{ color: 'var(--text-muted)' }}>
+            {['Software Engineering', 'Data', 'APIs', 'Production Systems'].map(tag => (
+              <span key={tag} className="border border-[#27272a] px-2 py-1">{tag}</span>
+            ))}
+          </div>
+        </div>
+
         <div ref={cardRef} className="bg-[#0a0a0a] border border-[#27272a] p-6 md:p-8 relative overflow-hidden group">
           <div ref={cardGlowRef} className="proximity-glow" />
           <div className="absolute top-0 right-0 w-32 h-32 bg-accent opacity-[0.03] blur-[80px] rounded-full group-hover:opacity-[0.12] transition-opacity duration-700"></div>
@@ -123,11 +146,7 @@ const About = () => {
 
           <div className="mt-12 pt-8 border-t border-[#27272a]">
             <h3 className="font-sans text-small text-white mb-4">Certifications</h3>
-            <div className="font-code text-tiny mb-2" style={{ color: 'var(--text-dim)' }}>NPTEL/SWAYAM — Software Engineering (12 weeks)</div>
-            <div className="font-code text-tiny mb-4" style={{ color: 'var(--text-dim)' }}>Sabudh Foundation — Data Science Internship, Batch 17</div>
-            <div className="inline-block border px-2 py-1 font-code text-[10px]" style={{ borderColor: 'var(--online-color)', color: 'var(--online-color)' }}>
-              SELECTED — BATCH 17
-            </div>
+            <div className="font-code text-tiny" style={{ color: 'var(--text-dim)' }}>NPTEL/SWAYAM — Software Engineering (12 weeks)</div>
           </div>
         </div>
 

@@ -7,10 +7,10 @@ export const experience = {
   },
   roles: [
     {
-      title: "Data Science Intern",
-      company: "Sabudh Foundation (in collaboration with STPI)",
-      period: "Jul 2026 – Present",
-      description: "Python, DSA, Data Analysis, ML, Deep Learning, NLP & Generative AI. Structured learning with hands-on technical practice."
+      title: "Software and Data Engineer",
+      company: "Provend",
+      period: "Present",
+      description: "Building software and data-driven systems in production."
     },
     {
       title: "Executive Body Member",
@@ -58,8 +58,8 @@ export const experience = {
   timeline: [
     { year: "2024", note: "→ Joined PEC\n→ PEC ACM CSS — Implementation Body\n→ Environment Society — Asst. Secretary\n→ Started Python & web dev" },
     { year: "2025", note: "→ TCR — Training & Placement Cell\n→ Marketing Intern — Mindenious\n→ Full Stack Intern — Ervon Technology\n→ Built TrustedHands, CareerCompass, Arabian Nights\n→ PECFEST Publicity Subhead" },
-    { year: "2026", note: "→ Selected — Sabudh Foundation Data Science Internship\n→ PEC ACM CSS — Executive Body Member\n→ Entrepreneurship Certificate — Wadhwani Foundation\n→ Deepening ML, DSA, Full-Stack skills" },
-    { year: "Present", note: "→ Data Science Intern — Sabudh Foundation\n→ Full-stack projects\n→ DSA (Striver + Python)\n→ AI/ML exploration\n→ Quantitative finance interest" },
+    { year: "2026", note: "→ Software and Data Engineer — Provend\n→ PEC ACM CSS — Executive Body Member\n→ Entrepreneurship Certificate — Wadhwani Foundation\n→ Deepening ML, DSA, Full-Stack skills" },
+    { year: "Present", note: "→ Software and Data Engineer — Provend\n→ Full-stack projects\n→ DSA (Striver + Python)\n→ AI/ML exploration\n→ Quantitative finance interest" },
     { year: "Future", note: "→ Software engineering roles\n→ FAANG preparation\n→ Quant finance / fintech\n→ ₹1Cr+ career trajectory" }
   ]
 };
