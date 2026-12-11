@@ -147,13 +147,18 @@ function App() {
           <QuickFacts />
         </div>
 
-        {/* 03 — ABOUT */}
+        {/* 03 — PROJECT INTERFACES: sits right below Quick Facts and above About/Foundation */}
         <div style={{ ...SLIDE_STYLE, zIndex: 4 }}>
+          <ProjectShowcase />
+        </div>
+
+        {/* 04 — ABOUT */}
+        <div style={{ ...SLIDE_STYLE, zIndex: 5 }}>
           <About />
         </div>
 
-        {/* 04 — CURRENTLY BUILDING: horizontal scroll, no top shadow to avoid clipping */}
-        <div style={{ position: 'relative', zIndex: 5, background: '#0b0b0b' }}>
+        {/* 05 — CURRENTLY BUILDING: horizontal scroll, no top shadow to avoid clipping */}
+        <div style={{ position: 'relative', zIndex: 6, background: '#0b0b0b' }}>
           <CurrentlyBuilding />
         </div>
 
@@ -165,11 +170,6 @@ function App() {
         {/* 06 — SELECTED WORK */}
         <div style={{ ...SLIDE_STYLE, zIndex: 7 }}>
           <SelectedWork />
-        </div>
-
-        {/* 06b — PROJECT INTERFACES */}
-        <div style={{ ...SLIDE_STYLE, zIndex: 7 }}>
-          <ProjectShowcase />
         </div>
 
         {/* 07 — SIDE QUESTS */}

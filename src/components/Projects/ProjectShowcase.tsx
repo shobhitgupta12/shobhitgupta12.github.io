@@ -75,9 +75,9 @@ const ProjectShowcase = () => (
   <section id="projects" className="section container border-t">
     <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
       <div>
-        <h2 className="font-code text-tiny" style={{ color: 'var(--text-muted)' }}>PROJECT INTERFACES</h2>
+        <h2 className="font-code text-tiny" style={{ color: 'var(--text-muted)' }}>PROJECTS</h2>
         <p className="mt-2 max-w-xl font-serif text-small italic" style={{ color: 'var(--text-dim)' }}>
-          Small working previews of the apps — what each one does, the stack behind it, and where to try it.
+          Live previews of what I have built — what each one does, the stack behind it, and where to try it.
         </p>
       </div>
       <a
