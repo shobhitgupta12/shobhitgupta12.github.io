@@ -60,9 +60,9 @@ export default function EVStudy() {
           </div>
         ))}
       </figure>
-      <p className="method">This October 2026 survey covered 20 Indian states and union territories.
-        Students made up 83% of the sample, so the findings may differ from national buying preferences.</p>
-      <a className="primary" href="/ev-adoption.pdf" download><Download size={17} /> One-page summary (PDF)</a>
+      <p className="method">I used logistic regression to explore how buying priorities and policy preferences related to interest in EVs.
+        The survey covered 20 Indian states and union territories, but 83% of respondents were students. The results may differ for other buyers.</p>
+      <a className="primary" href="/ev-adoption.pdf?v=367d318c" download="EV_Adoption_Report.pdf"><Download size={17} /> Full report (PDF, 45 pages)</a>
     </>
   )
 }

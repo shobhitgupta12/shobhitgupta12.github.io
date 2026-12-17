@@ -53,7 +53,7 @@ export const projects: Project[] = [
     id: 'ev',
     category: 'Research',
     title: 'EV adoption in India',
-    summary: 'What matters most when choosing an electric car? Driving range beat price by nine votes in a survey of 208 people.',
+    summary: 'I analysed 208 survey responses to find out what matters most when choosing an EV. Driving range ranked first for 85 people, just ahead of price at 76.',
     tools: ['Survey analysis', 'Logistic regression'],
   },
   {
