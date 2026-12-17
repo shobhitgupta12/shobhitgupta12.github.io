@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Shobhit Gupta',
   role: 'Full Stack Developer',
-  bio: 'I build web apps with React, Node.js and Python. I study civil engineering with an AI minor at PEC Chandigarh.',
+  bio: 'I build web apps with React, Node.js and Python. I’m pursuing a B.Tech at PEC Chandigarh.',
   location: 'Chandigarh, India',
   email: 'shobhitplac@gmail.com',
   github: 'https://github.com/shobhitgupta12',
@@ -35,7 +35,7 @@ export const experience = [
 export const education = [
   {
     company: 'Punjab Engineering College',
-    role: 'B.Tech in Civil Engineering',
+    role: 'B.Tech',
     period: '2024 – 2028',
     detail: 'I’m also pursuing a minor in Computer Science and Engineering with a specialisation in AI.',
   },
@@ -82,7 +82,6 @@ export const background = [
     title: 'Beyond code',
     rows: [
       ['Markets', 'I explore market data with Python, from order books and funding rates to backtesting trading ideas.'],
-      ['Civil engineering', 'I’m drawn to sustainable infrastructure, EV charging access and the challenge of building a canoe out of concrete.'],
       ['After hours', 'Chess, Clash Royale, Formula 1 and Real Madrid. For movie night, I’d pick Interstellar or The Shawshank Redemption.'],
     ],
   },
