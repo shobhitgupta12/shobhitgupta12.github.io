@@ -1,104 +1,98 @@
 export type Project = {
-  id: string;
-  title: string;
-  subtitle: string;
-  type: 'featured' | 'experiment' | 'archive' | 'learning';
-  maturity: 'PRODUCTION-STYLE' | 'RESEARCH' | 'SHIPPED' | 'IN PROGRESS' | 'PLAYGROUND' | 'LEARNING' | 'EXPERIMENT';
-  technologies: string[];
-  capabilities?: string[];
-  repository: string;
-  githubUrl?: string;
-  description: string;
-  architecture?: string[];
-  liveUrl?: string;
-  caseStudyRoute?: string;
-  externalDocUrl?: string;
-  doi?: string;
-};
+  id: string
+  title: string
+  summary: string
+  tools: string[]
+} & ({
+  category: 'Web apps'
+  app: {
+    details: string
+    preview: string
+    live?: string
+    source?: string
+  }
+} | {
+  category: 'Research' | 'Desktop'
+  app?: never
+})
 
 export const projects: Project[] = [
   {
-    id: "trustedhands",
-    title: "TrustedHands",
-    subtitle: "Hyperlocal Gig-Worker Marketplace with AI",
-    type: "featured",
-    maturity: "SHIPPED",
-    technologies: ["React.js", "FastAPI", "Python", "Gemini API", "Vercel"],
-    capabilities: [
-      "AI-powered assistant",
-      "image analysis",
-      "location-based service discovery",
-      "secure authentication",
-      "service-provider profiles",
-      "ratings & reviews",
-      "booking functionality"
-    ],
-    repository: "shobhitgupta12 / Trusted-Hands-main",
-    githubUrl: "https://github.com/shobhitgupta12/Trusted-Hands-main",
-    liveUrl: "https://trusted-hand.vercel.app/",
-    description: "A hyperlocal gig-worker marketplace connecting customers with local service providers. Built with an AI assistant, image analysis, and location-based discovery.",
-    architecture: ["React Frontend", "FastAPI Backend", "Gemini API Integration", "Auth & User Mgmt", "Service Discovery", "Booking System"]
+    id: 'trustedhands',
+    category: 'Web apps',
+    title: 'TrustedHands',
+    summary: 'Find and book verified local professionals across 12 service categories.',
+    tools: ['React', 'Node.js', 'Express', 'MongoDB'],
+    app: {
+      preview: 'TrustedHands homepage with service search and booking options',
+      details: 'Upload a photo of a repair and the AI assistant helps you figure out who to call. I built the booking flow, provider ratings, JWT authentication and real-time notifications.',
+      live: 'https://trusted-hand.vercel.app/',
+      source: 'https://github.com/shobhitgupta12/Trusted-Hands-main',
+    },
   },
   {
-    id: "career-compass",
-    title: "CareerCompass",
-    subtitle: "Career Guidance EdTech Platform",
-    type: "featured",
-    maturity: "SHIPPED",
-    technologies: ["React.js", "JavaScript", "Node.js", "REST APIs", "Vercel"],
-    repository: "shobhitgupta12 / CareercompassFinal",
-    githubUrl: "https://github.com/shobhitgupta12/CareercompassFinal",
-    liveUrl: "https://matricks.vercel.app/",
-    description: "A career-guidance platform helping students explore career opportunities and make informed decisions. Built in the context of Smart India Hackathon exploration.",
-    architecture: ["React Frontend", "Career Data APIs", "Student Dashboard", "Guidance Engine"]
+    id: 'meridian',
+    category: 'Web apps',
+    title: 'Meridian',
+    summary: 'A trading dashboard for spotting breakouts and planning risk.',
+    tools: ['React', 'TypeScript', 'Tailwind CSS'],
+    app: {
+      preview: 'Meridian market overview with candlestick chart and breakout scanner',
+      details: 'Track prices, scan for breakouts and size a trade alongside its candlestick chart. I’m still developing the workspace.',
+      live: 'https://meridian-trading-app.vercel.app/',
+    },
   },
   {
-    id: "meridian",
-    title: "Meridian",
-    subtitle: "Trading Terminal & Risk Workspace",
-    type: "featured",
-    maturity: "IN PROGRESS",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-    repository: "Meridian Trading Workspace",
-    liveUrl: "https://meridian-trading-app.vercel.app/",
-    description: "A trading-terminal style workspace with live market tiles, candlestick charts, a breakout setup scanner and a built-in risk planner."
+    id: 'jarvis',
+    category: 'Desktop',
+    title: 'JARVIS',
+    summary: 'A local Windows assistant that opens apps, finds files and takes notes using English and Hinglish commands.',
+    tools: ['Windows', 'Ollama', 'Speech recognition'],
   },
   {
-    id: "arabian-nights",
-    title: "MystiQ",
-    subtitle: "Arabian Nights Quiz Challenge — PECathon",
-    type: "experiment",
-    maturity: "EXPERIMENT",
-    technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
-    repository: "shobhitgupta12 / ArabianNightsQuizChallenge",
-    githubUrl: "https://github.com/shobhitgupta12/ArabianNightsQuizChallenge",
-    liveUrl: "https://pecathonfinal1one1.vercel.app/",
-    description: "An Arabian Nights-themed quiz challenge built for PECathon — immersive visuals, timed questions, multiplayer rounds and a live leaderboard."
+    id: 'ev',
+    category: 'Research',
+    title: 'EV adoption in India',
+    summary: 'What matters most when choosing an electric car? Driving range beat price by nine votes in a survey of 208 people.',
+    tools: ['Survey analysis', 'Logistic regression'],
   },
   {
-    id: "portfolio",
-    title: "shobhit.me",
-    subtitle: "Personal Portfolio — Terminal Interface",
-    type: "featured",
-    maturity: "SHIPPED",
-    technologies: ["React", "TypeScript", "Three.js", "GSAP", "Tailwind CSS"],
-    repository: "shobhitgupta12 / shobhitgupta12.github.io",
-    githubUrl: "https://github.com/shobhitgupta12/shobhitgupta12.github.io",
-    liveUrl: "https://shobhit.me",
-    description: "The site you are on — a terminal-inspired personal portfolio with a particle hero, project interfaces and a few hidden easter eggs."
-  }
-];
-
-export const archiveProjects: Project[] = [
+    id: 'career-compass',
+    category: 'Web apps',
+    title: 'CareerCompass',
+    summary: 'Explore career paths with 10 aptitude and interest quizzes and a directory of 30+ government colleges.',
+    tools: ['Next.js', 'FastAPI', 'MongoDB', 'Firebase'],
+    app: {
+      preview: 'CareerCompass homepage showing quiz, career and college guidance',
+      details: 'I built the frontend and recommendation logic to help students plan their next step after Class 10 or 12. The app maps courses to careers, tracks admissions and offers guidance through a Gemini chatbot. PEC selected it for Smart India Hackathon 2025.',
+      live: 'https://matricks.vercel.app/',
+      source: 'https://github.com/shobhitgupta12/CareercompassFinal',
+    },
+  },
   {
-    id: "soaraway-admin",
-    title: "Soaraway Admin Panel",
-    subtitle: "Professional Internship — Ervon Technology",
-    type: "archive",
-    maturity: "SHIPPED",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "REST APIs"],
-    repository: "Private Repository",
-    githubUrl: "https://github.com/shobhitgupta12",
-    description: "Full-stack Admin Panel built during 6-month internship at Ervon Technology. Delivered Login & Auth UI (JWT), forgot/reset password, role-based access, RESTful API design, database schema, and backend specification documentation."
-  }
-];
+    id: 'mystiq',
+    category: 'Web apps',
+    title: 'Arabian Nights Quiz Challenge',
+    summary: 'MystiQ is a multiplayer quiz for PECathon with live scoring in English and Hindi.',
+    tools: ['Next.js', 'React', 'Tailwind CSS', 'Google OAuth'],
+    app: {
+      preview: 'MystiQ quiz homepage with language options, multiplayer and leaderboard',
+      details: 'Players sign in with Google and compete in real time. I built the quiz interface and an admin panel for managing questions and running live rounds at PECathon.',
+      live: 'https://pecathonfinal1one1.vercel.app/',
+      source: 'https://github.com/shobhitgupta12/ArabianNightsQuizChallenge',
+    },
+  },
+  {
+    id: 'portfolio',
+    category: 'Web apps',
+    title: 'Interactive portfolio',
+    summary: 'Explore my work through a terminal-style interface, an interactive skill map and a 3D particle scene.',
+    tools: ['React', 'TypeScript', 'Three.js', 'GSAP'],
+    app: {
+      preview: 'Shobhit Gupta’s interactive portfolio with a hat formed from white particles',
+      details: 'I built this portfolio with React and Three.js. Switch the particle shapes on the home screen, then explore my projects and the connections between my skills.',
+      live: 'https://shobhit-portfolio-plum.vercel.app/',
+      source: 'https://github.com/shobhitgupta12/Shobhit_portfolio',
+    },
+  },
+]

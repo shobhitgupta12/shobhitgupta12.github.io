@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anunay-naman-portfolio.vercel.app/sitemap.xml
+Sitemap: https://shobhitt.me/sitemap.xml

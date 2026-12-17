@@ -1,91 +1,28 @@
-# Shobhit Gupta — Personal Portfolio
+# Shobhit Gupta | Portfolio
 
-The personal portfolio website of **Shobhit Gupta**, undergraduate student at Punjab Engineering College (PEC), Chandigarh, focusing on Full-Stack Web Development, Data Science, AI, and Quantitative Finance.
+React and TypeScript render the portfolio. An Express API running on Node.js reads its content from MongoDB. The project screenshots, illustration and downloadable PDFs are served as static files.
 
-Live Website: [https://shobhitt.me/](https://shobhitt.me/)
+## Run locally
 
----
+1. Use Node.js 22.18+ and run `npm ci`.
+2. Start MongoDB locally or set `MONGODB_URI` in a root `.env` using `.env.example` as a guide. Include the database name in the URI. Keep credentials out of browser code.
+3. Run `npm run dev`. Vite serves the React app and mounts the same Express API used in production.
 
-## 📌 Note: How to Run This Application
+For production, run `npm run build` followed by `npm start`. Express serves `dist` and `GET /api/portfolio` on http://127.0.0.1:3000 by default. Configure `HOST` and `PORT` for your hosting environment.
 
-To run the application locally on your machine:
+## Manage the content
 
-1. **Install dependencies:** Run `npm install` in your terminal.
-2. **Start the development server:** Run `npm run dev`.
-3. Open `http://localhost:5173/` in your browser to view the portfolio.
-4. *(Optional)* For a production build, run `npm run build` and preview with `npm run preview`.
+The first API read initializes the `public-v1` document in the `portfolio` collection if missing. The default database is `shobhit_portfolio`. The API exposes no public write routes.
 
----
+- Edit profile, roles and skills in `src/data/profile.ts`, projects in `src/data/projects.ts` and survey results and JARVIS examples in `src/data/portfolio.ts`.
+- Run `npm run db:sync` to replace the public document’s data with those files. This overwrites any edits made directly in MongoDB. Refresh the page to see the update.
+- Rebuild after editing the source files to update the static snapshot. If the API is unavailable React loads that snapshot.
+- Keep the EV data consistent with `public/ev-adoption.pdf`. JARVIS uses scripted command examples only.
+- The interactive portfolio links to [the separate Vercel deployment](https://shobhit-portfolio-plum.vercel.app/) built from [Shobhit_portfolio](https://github.com/shobhitgupta12/Shobhit_portfolio).
+- Replace `public/resume.pdf` to update the résumé.
 
-## 👨‍💻 About
+## Check and deploy
 
-- **Name:** Shobhit Gupta
-- **College:** Punjab Engineering College (PEC), Chandigarh
-- **Degree:** B.Tech in Civil Engineering
-- **Minor:** Computer Science (AI)
-- **Batch:** 2024–2028
+Run `npm test`, `npm run lint` and `npm run build` to check the API, types and production bundle. Tests use an isolated HTTP listener and do not modify a database.
 
----
-
-## 🛠️ Technical Skills
-
-- **Languages:** Python, JavaScript, TypeScript, SQL, HTML, CSS
-- **Frontend:** React.js, Next.js, Tailwind CSS
-- **Backend:** Node.js, Express.js, FastAPI, REST APIs, JWT Authentication, Firebase
-- **Databases:** MongoDB, MySQL, Sequelize ORM
-- **Data Science & AI:** Python (Pandas, NumPy), Gemini API Integration, Data Analysis
-- **DSA:** Arrays, Strings, Recursion, Sorting, Hashing, Two Pointers, Bit Manipulation (practiced in Python on Striver's A2Z & TakeUForward)
-- **Tools:** Git, GitHub, VS Code, Vite, Postman, Vercel
-
----
-
-## 🚀 Projects
-
-### 1. [TrustedHands](https://trusted-hand.vercel.app/)
-Hyperlocal gig-worker marketplace connecting customers with local service providers. Features AI assistant, image analysis support, location-based service discovery, secure auth, provider profiles, and booking.
-- **Stack:** React.js, FastAPI, Python, Google Gemini API, Vercel
-- **GitHub:** [shobhitgupta12/Trusted-Hands-main](https://github.com/shobhitgupta12/Trusted-Hands-main)
-
-### 2. [CareerCompass](https://matricks.vercel.app/)
-EdTech and career guidance platform designed to help students explore career opportunities and make informed decisions.
-- **Stack:** React.js, JavaScript, Node.js, REST APIs, Vercel
-- **GitHub:** [shobhitgupta12/CareercompassFinal](https://github.com/shobhitgupta12/CareercompassFinal)
-
-### 3. [Arabian Nights Quiz Challenge](https://pecathonfinal1one1.vercel.app/)
-Interactive themed quiz application developed for PECathon.
-- **Stack:** React, Vite, Tailwind CSS, JavaScript
-- **GitHub:** [shobhitgupta12/ArabianNightsQuizChallenge](https://github.com/shobhitgupta12/ArabianNightsQuizChallenge)
-
-### 4. Soaraway Admin Panel
-Administrative dashboard developed during 6-month internship at Ervon Technology with JWT authentication, role handling, RESTful API design, and database schema integration.
-- **Stack:** React.js, Node.js, Express.js, MongoDB, JWT
-
----
-
-## 💼 Experience & Leadership
-
-- **Software and Data Engineer** — Provend (Present)
-- **Full Stack Intern** — Ervon Technology (June 2025 – November 2025 · 6 months)
-- **Marketing Intern** — Mindenious (June 2025 – July 2025 · 2 months)
-- **Executive Body Member** — PEC ACM CSS (August 2026 – Present)
-- **Implementation Body Member** — PEC ACM CSS (August 2024 – July 2026)
-- **Training Class Representative (TCR)** — CDGC, Training & Placement Cell, PEC (January 2025 – Present)
-- **Assistant Secretary** — Environment Society, PEC (August 2024 – Present)
-- **Publicity Subhead** — PECFEST (November 2025)
-- **Senior Creative Committee Member** — ASCE PEC Student Chapter
-
----
-
-## 📜 Certifications
-
-- **Entrepreneurship Certificate** — Wadhwani Foundation (March 2026)
-- **Startup Internship Trainee** — The Infopreneurs Club (March 2025)
-- **Software Engineering (12 Weeks)** — NPTEL / SWAYAM
-
----
-
-## 🔗 Connect
-
-- **GitHub:** [github.com/shobhitgupta12](https://github.com/shobhitgupta12)
-- **LinkedIn:** [linkedin.com/in/shobhit-gupta-38a77b331](https://www.linkedin.com/in/shobhit-gupta-38a77b331/)
-- **TakeUForward (TUF):** [takeuforward.org/profile/shobhitguptaaa](https://takeuforward.org/profile/shobhitguptaaa)
+The GitHub Pages workflow runs `npm run build:pages` and uploads `dist-pages` with the static content snapshot. It needs no database credentials. To serve changes from MongoDB, deploy the Node application on a host that runs `npm start` with access to MongoDB.
