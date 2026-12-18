@@ -68,6 +68,12 @@ function Projects() {
   const [filter, setFilter] = useState<typeof filters[number]>('All')
   const visible = projects.filter(project => filter === 'All' || project.category === filter)
 
+  // Project anchors are mounted only after the portfolio data loads.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <section id="projects">
       <div className="section-head">
@@ -82,7 +88,7 @@ function Projects() {
       </div>
       <div className="projects">
         {visible.map(project => (
-          <article key={project.id} className={project.id}>
+          <article key={project.id} id={project.id} className={project.id}>
             {project.app ? (
               <div className="preview">
                 <img src={'/projects/' + project.id + '.jpg'} alt={project.app.preview} />
