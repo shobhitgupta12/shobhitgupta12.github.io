@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AudioLines, Check, Mail } from 'lucide-react'
+import { ArrowUpRight, AudioLines, Check, Mail } from 'lucide-react'
 import { usePortfolio } from './portfolio'
 
 export function JarvisPreview({ index = 0 }: { index?: number }) {
@@ -26,7 +26,12 @@ export function JarvisDemo() {
       </div>
       <JarvisPreview index={index} />
       <p className="method">This simulation runs in the browser. It has no access to your microphone, files or apps.</p>
-      <a className="primary" href={'mailto:' + profile.email + '?subject=JARVIS%20project'}><Mail size={17} /> Ask about JARVIS</a>
+      <div className="actions">
+        <a className="primary" href={'mailto:' + profile.email + '?subject=JARVIS%20project'}><Mail size={17} /> Ask about JARVIS</a>
+        <a className="text-link" href="https://github.com/shobhitgupta12/shobhit_customized_jarvis" target="_blank" rel="noreferrer">
+          View on GitHub <ArrowUpRight size={16} />
+        </a>
+      </div>
     </>
   )
 }

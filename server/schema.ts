@@ -32,7 +32,13 @@ export const portfolioSchema: z.ZodType<Portfolio> = z.object({
   projects: z.array(z.discriminatedUnion('category', [
     project.extend({
       category: z.literal('Web apps'),
-      app: z.object({ details: text, preview: text, source: url.optional(), live: url.optional() }),
+      app: z.object({
+        details: text,
+        preview: text,
+        source: url.optional(),
+        live: url.optional(),
+        secondaryLink: z.object({ label: text, href: url }).optional(),
+      }),
     }),
     project.extend({ category: z.enum(['Desktop', 'Research']) }),
   ])).refine(items => new Set(items.map(item => item.id)).size === items.length),

@@ -125,7 +125,8 @@ ul li { font-size: 12.5px; font-weight: 500; padding: 5px 9px; background: #1d1d
 .meter, .meter span { background: #373849; border-radius: 6px; height: 10px; display: block }
 .meter span { background: #8f86eb }
 .study-preview div:first-of-type .meter span { background: #c5b7ff }
-:is(.ev:only-child, .jarvis) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px }
+:is(.ev, .jarvis):only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px }
+.jarvis:not(:only-child) .command-preview { aspect-ratio: 1.9 }
 ol { margin-top: 29px }
 ol li { display: grid; grid-template-columns: 22% 1fr; align-items: baseline }
 ol li > span { font-size: 15px; font-weight: 520; color: var(--gray) }
@@ -227,7 +228,7 @@ figure p, .method { font-size: 14px }
   section, footer { padding: 32px 0 }
   .section-head { margin-bottom: 19px }
   .projects { grid-template-columns: 1fr; gap: 34px }
-  :is(.ev:only-child, .jarvis) { display: flex; align-items: stretch; gap: 16px }
+  :is(.ev, .jarvis):only-child { display: flex; align-items: stretch; gap: 16px }
   .filters button { padding: 0 9px; font-size: 13px }
   article { gap: 15px }
   h3 { font-size: 21px }

@@ -9,6 +9,7 @@ export type Project = {
     details: string
     preview: string
     live?: string
+    secondaryLink?: { label: string, href: string }
     source?: string
   }
 } | {
@@ -93,6 +94,19 @@ export const projects: Project[] = [
       details: 'I built this portfolio with React and Three.js. Switch the particle shapes on the home screen, then explore my projects and the connections between my skills.',
       live: 'https://shobhit-portfolio-plum.vercel.app/',
       source: 'https://github.com/shobhitgupta12/Shobhit_portfolio',
+    },
+  },
+  {
+    id: 'prepos',
+    category: 'Web apps',
+    title: 'PrepOS',
+    summary: 'Plan daily interview practice and track coding problems, CS topics and MERN projects.',
+    tools: ['React', 'React Router', 'Recharts', 'Vite'],
+    app: {
+      preview: 'PrepOS dashboard showing coding progress, today’s study plan and weekly study hours',
+      details: 'I built PrepOS to turn Striver’s A2Z sheet into daily practice sets. I can set different targets for college days and weekends. Unfinished problems roll over to the next study day, and the dashboard shows what’s due for revision.',
+      live: 'https://shobhit-prep-os.vercel.app/',
+      secondaryLink: { label: 'A2Z planner', href: 'https://shobhit-prep-os.vercel.app/a2z' },
     },
   },
 ]

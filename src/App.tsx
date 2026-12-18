@@ -46,6 +46,11 @@ function ProjectDetails({ project, dismiss }: { project: Project, dismiss: () =>
             <p>{app.details}</p>
             <div className="actions">
               {app.live && <a className="primary" href={app.live} target="_blank" rel="noreferrer">Open app <ArrowUpRight size={17} /></a>}
+              {app.secondaryLink && (
+                <a className="text-link" href={app.secondaryLink.href} target="_blank" rel="noreferrer">
+                  {app.secondaryLink.label} <ArrowUpRight size={16} />
+                </a>
+              )}
               {app.source && <a className="text-link" href={app.source} target="_blank" rel="noreferrer">View code <ArrowUpRight size={16} /></a>}
             </div>
           </>
