@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Mail, MapPin, X } from 'lucide-react'
 import { usePortfolio } from './portfolio'
 import type { Project } from './data/projects'
+import BooksPage from './BooksPage'
 import EVStudy, { StudyPreview } from './EVStudy'
 import { JarvisPreview, JarvisDemo } from './Jarvis'
 
@@ -127,8 +128,89 @@ function Timeline({ items }: { items: ReturnType<typeof usePortfolio>['experienc
   )
 }
 
+const READING_HASH = '#library'
+
+function isReadingListOpen() {
+  return window.location.hash === READING_HASH
+}
+
 export default function App() {
   const { profile, experience, education, background } = usePortfolio()
+  const [readingListOpen, setReadingListOpen] = useState(isReadingListOpen)
+  const wasOpen = useRef(readingListOpen)
+  const openedFromSite = useRef(false)
+  const returnScroll = useRef(0)
+  const restoreScroll = useRef(false)
+  const focusTrigger = useRef(false)
+  const triggerRef = useRef<HTMLAnchorElement>(null)
+
+  useEffect(() => {
+    const syncView = () => {
+      const nextOpen = isReadingListOpen()
+      if (!nextOpen && wasOpen.current) {
+        restoreScroll.current = true
+        focusTrigger.current = true
+      }
+      wasOpen.current = nextOpen
+      setReadingListOpen(nextOpen)
+    }
+    window.addEventListener('hashchange', syncView)
+    return () => window.removeEventListener('hashchange', syncView)
+  }, [])
+
+  useLayoutEffect(() => {
+    if (readingListOpen) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [readingListOpen])
+
+  useEffect(() => {
+    if (!readingListOpen) {
+      if (restoreScroll.current) {
+        restoreScroll.current = false
+        window.scrollTo({ top: returnScroll.current, behavior: 'instant' })
+      }
+      if (focusTrigger.current) {
+        focusTrigger.current = false
+        triggerRef.current?.focus({ preventScroll: true })
+      }
+    }
+    document.title = readingListOpen ? 'Books I’ve Read — Shobhit Gupta' : 'Shobhit Gupta — Portfolio'
+    document.body.classList.toggle('reading-open', readingListOpen)
+  }, [readingListOpen])
+
+  useEffect(() => () => {
+    document.title = 'Shobhit Gupta — Portfolio'
+    document.body.classList.remove('reading-open')
+  }, [])
+
+  const closeReadingList = useCallback(() => {
+    if (openedFromSite.current) {
+      window.history.back()
+      return
+    }
+    wasOpen.current = false
+    returnScroll.current = 0
+    restoreScroll.current = true
+    focusTrigger.current = true
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    setReadingListOpen(false)
+  }, [])
+
+  useEffect(() => {
+    if (!readingListOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeReadingList()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [readingListOpen, closeReadingList])
+
+  const rememberReadingListOrigin = () => {
+    returnScroll.current = window.scrollY
+    openedFromSite.current = true
+  }
+
+  if (readingListOpen) return <BooksPage onClose={closeReadingList} />
+
   return (
     <>
       <header id="top">
@@ -205,6 +287,15 @@ export default function App() {
         </div>
         <a href="#top">Back to top <ArrowUp size={16} /></a>
       </footer>
+      <a
+        className="reading-trigger"
+        href={READING_HASH}
+        ref={triggerRef}
+        onClick={rememberReadingListOrigin}
+        aria-label="Open reading list"
+      >
+        <span aria-hidden="true">+</span>
+      </a>
     </>
   )
 }

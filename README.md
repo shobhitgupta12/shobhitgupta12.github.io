@@ -14,7 +14,7 @@ For production, run `npm run build` followed by `npm start`. Express serves `dis
 
 The first API read initializes the `public-v1` document in the `portfolio` collection if missing. The default database is `shobhit_portfolio`. The API exposes no public write routes.
 
-- Edit profile, roles and skills in `src/data/profile.ts`, projects in `src/data/projects.ts` and survey results and JARVIS examples in `src/data/portfolio.ts`.
+- Edit profile, roles and skills in `src/data/profile.ts`, projects in `src/data/projects.ts`, the reading list in `src/data/books.ts` and survey results and JARVIS examples in `src/data/portfolio.ts`.
 - Run `npm run db:sync` to replace the public document’s data with those files. This overwrites any edits made directly in MongoDB. Refresh the page to see the update.
 - Rebuild after editing the source files to update the static snapshot. If the API is unavailable React loads that snapshot.
 - Keep the EV data consistent with `public/ev-adoption.pdf`. JARVIS uses scripted command examples only.
